@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Almarai:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@400;600;700&family=El+Messiri:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#efd9c6;--card:#fbf4ec;--tx:#532a16;--mut:#86644e;--br:#dcc2aa;--pri:#925f43;--priT:#925f43;--pri2:#f3e3d3;--grn:#587052;--gold:#c79a2e;--red:#9b3b2e;--bl:#587052;--sil:#9a8f86;--tick:#532a16;--tickT:#efd9c6;--wbg:#f6e3c2;--wtx:#532a16;--font:"Cairo";box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#efd9c6;--card:#fbf4ec;--tx:#532a16;--mut:#86644e;--br:#dcc2aa;--pri:#925f43;--priT:#925f43;--pri2:#f3e3d3;--grn:#587052;--gold:#c79a2e;--red:#9b3b2e;--bl:#587052;--sil:#9a8f86;--tick:#532a16;--tickT:#efd9c6;--wbg:#f6e3c2;--wtx:#532a16;--font:"Cairo";--onpri:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#24110a;--card:#33190d;--tx:#efd9c6;--mut:#b99d88;--br:#563522;--pri:#925f43;--priT:#e3b08a;--pri2:#4a2a19;--grn:#8fb48a;--gold:#e0b25a;--red:#e48b7b;--bl:#7a9a74;--sil:#b5aaa0;--tick:#6b3d24;--tickT:#efd9c6;--wbg:#4f3519;--wtx:#f3dcc0}}
 :root[data-theme="dark"]{--bg:#24110a;--card:#33190d;--tx:#efd9c6;--mut:#b99d88;--br:#563522;--pri:#925f43;--priT:#e3b08a;--pri2:#4a2a19;--grn:#8fb48a;--gold:#e0b25a;--red:#e48b7b;--bl:#7a9a74;--sil:#b5aaa0;--tick:#6b3d24;--tickT:#efd9c6;--wbg:#4f3519;--wtx:#f3dcc0}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -25,7 +25,7 @@ nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px
 nav button{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:4px 8px;border-radius:10px;cursor:pointer}
 nav button.on{color:var(--priT);background:var(--pri2);font-weight:700}
 .card{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:14px;margin-bottom:12px}
-.hero{background:linear-gradient(135deg,#925f43,#532a16);color:#fff;border:0}
+.hero{background:linear-gradient(135deg,var(--pri),var(--tick));color:var(--onpri);border:0}
 .hero .big{font-size:30px;font-weight:700}.hero small{opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .kpi{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:10px 12px}
@@ -34,11 +34,11 @@ nav button.on{color:var(--priT);background:var(--pri2);font-weight:700}
 label{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}
 input,select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--br);border-radius:10px;background:var(--bg);color:var(--tx)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
 .btn.alt{background:var(--pri2);color:var(--priT)}.btn.red{background:none;color:var(--red);padding:2px 8px;margin:0;font-size:13px}
 .seg{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .seg button{flex:1;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:10px;padding:8px;font:inherit;cursor:pointer}
-.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.seg button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .bar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--br);margin:8px 0}
 .lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px}
 .li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--br)}
@@ -66,23 +66,46 @@ const def=()=>({rates:{USD:1,TRY:0,SYP:0,EUR:0,SAR:0},gold:0,silver:0,disp:'USD'
 let pstat='',sstat='';
 let S=def();
 let tab='dash', addSec='sav', savKind='عملة', toast='';
-let ep='month',ea='',ws=6,ef='',et='',ec='all',backTab='recs',dip=null,payId=null,so='new',fA='all',fE='all',rf='all',rfe='all',editId=null,sellId=null;
+let ced='',ep='month',ea='',ws=6,ef='',et='',ec='all',backTab='recs',dip=null,payId=null,so='new',fA='all',fE='all',rf='all',rfe='all',editId=null,sellId=null;
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let pushT;const save=()=>{S.ts=Date.now();saveLocal();clearTimeout(pushT);pushT=setTimeout(push,1500)};
 const today=()=>new Date().toISOString().slice(0,10);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-const UIKEY='fin-ui-v1';let UI={theme:'auto',font:'Cairo'};
+const CK=[['bg','الخلفية'],['card','البطاقات'],['tx','النص'],['pri','اللون الرئيسي (الأزرار)'],['grn','الإيجابي / الأخضر'],['gold','الذهبي'],['red','المصروف / الأحمر'],['tick','شريط الأسعار']];
+const CDEF={light:{bg:'#efd9c6',card:'#fbf4ec',tx:'#532a16',pri:'#925f43',grn:'#587052',gold:'#c79a2e',red:'#9b3b2e',tick:'#532a16'},
+            dark:{bg:'#24110a',card:'#33190d',tx:'#efd9c6',pri:'#925f43',grn:'#8fb48a',gold:'#e0b25a',red:'#e48b7b',tick:'#6b3d24'}};
+const TOK={bg:['--bg'],card:['--card'],tx:['--tx'],pri:['--pri'],grn:['--grn','--bl'],gold:['--gold'],red:['--red'],tick:['--tick']};
+const DER=['--priT','--pri2','--mut','--br','--onpri','--tickT'];
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toHex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const x=hex2(a),y=hex2(b);return toHex(x.map((v,i)=>v+(y[i]-v)*t))};
+const lum=h=>{const [r,g,b]=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const onC=h=>lum(h)>.45?'#2a1409':'#ffffff';
+const isDark=()=>{if(UI.theme==='dark')return true;if(UI.theme==='light')return false;try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}};
+const UIKEY='fin-ui-v1';let UI={theme:'auto',font:'Cairo',colors:{}};
 try{const u=localStorage.getItem(UIKEY);if(u)UI=Object.assign(UI,JSON.parse(u))}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}};
 function applyUI(){
-  const r=document.documentElement;
+  const r=document.documentElement,dk=isDark(),th=dk?'dark':'light';
   if(UI.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',UI.theme);
   r.style.setProperty('--font','"'+UI.font+'"');
-  let dk=UI.theme==='dark';try{if(UI.theme==='auto')dk=matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#24110a':'#532a16';
+  Object.values(TOK).flat().concat(DER).forEach(k=>r.style.removeProperty(k));
+  const cu=(UI.colors&&UI.colors[th])||{},c=Object.assign({},CDEF[th],cu);
+  if(Object.keys(cu).length){
+    Object.entries(TOK).forEach(([k,vs])=>{if(cu[k])vs.forEach(v=>r.style.setProperty(v,cu[k]))});
+    if(cu.bg||cu.card||cu.tx||cu.pri){
+      r.style.setProperty('--priT',dk?mix(c.pri,'#ffffff',.45):c.pri);
+      r.style.setProperty('--pri2',mix(c.card,c.pri,dk?.25:.12));
+      r.style.setProperty('--mut',mix(c.tx,c.bg,.3));
+      r.style.setProperty('--br',mix(c.bg,c.tx,dk?.17:.1));}
+    if(cu.pri)r.style.setProperty('--onpri',onC(c.pri));
+    if(cu.tick)r.style.setProperty('--tickT',onC(c.tick));
+  }
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?c.bg:c.tick;
 }
 applyUI();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyUI)}catch(e){}
 const toUSD=(a,c)=>{a=+a||0;if(c==='USD')return a;const r=+S.rates[c];return r>0?a/r:0};
 const fromUSD=u=>{const r=+S.rates[S.disp]||0;return u*(S.disp==='USD'?1:r)};
 const fmt=u=>{const v=fromUSD(u);return new Intl.NumberFormat('en-US',{maximumFractionDigits:v>=1000?0:2}).format(v)+' '+S.disp};
@@ -301,8 +324,14 @@ const uiCard=()=>`<div class="card"><h3>المظهر</h3><label style="margin:0 
   <label>الخط</label><select id="fontSel">${FONTS.map(f=>`<option value="${esc(f[0])}" ${UI.font===f[0]?'selected':''} style="font-family:'${esc(f[0])}'">${esc(f[1])}</option>`).join('')}</select>
   <div class="sub" style="margin-top:8px">«تلقائي» يتبع إعداد الجهاز. يُحفظ اختيارك على هذا الجهاز فقط.</div>
   <div class="card" style="margin:6px 0 0;font-size:16px">محفظتي المالية — ١٢٣٤٥٦٧٨٩٠ · 1234567890</div></div>`;
+const colorCard=()=>{
+  const th=ced||(isDark()?'dark':'light'),cu=(UI.colors&&UI.colors[th])||{};
+  return `<div class="card"><h3>ألوان مخصصة</h3><div class="seg">${[['light','الثيم الفاتح'],['dark','الثيم الداكن']].map(t=>`<button data-ced="${t[0]}" class="${th===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  <div class="sub">غيّر أي لون وسيُطبَّق فورًا إن كنت على هذا الثيم؛ وإلا بدّل الثيم من الأعلى لترى النتيجة.</div>
+  <div class="grid">${CK.map(k=>{const v=cu[k[0]]||CDEF[th][k[0]];return `<div><label>${k[1]}</label><div style="display:flex;gap:8px;align-items:center"><input type="color" data-ck="${k[0]}" data-th2="${th}" value="${v}" style="width:46px;height:38px;padding:2px"><span dir="ltr" class="sub" style="margin:0" id="hx-${k[0]}">${v}</span></div></div>`}).join('')}</div>
+  <button class="btn alt" id="resetColors">استعادة الألوان الافتراضية لهذا الثيم</button></div>`};
 function sett(){
-  return `${uiCard()}${instCard()}<div class="card"><h3>الأسعار والعملات</h3><div class="sub">تُجلب الأسعار تلقائيًا (الذهب والفضة من gold-api.com، والعملات من open.er-api.com). سعر الصرف = كم وحدة من العملة لكل دولار. علّم «يدوي» على أي سعر تريد تثبيته (مثل الليرة السورية بسعر السوق).</div>
+  return `${uiCard()}${colorCard()}${instCard()}<div class="card"><h3>الأسعار والعملات</h3><div class="sub">تُجلب الأسعار تلقائيًا (الذهب والفضة من gold-api.com، والعملات من open.er-api.com). سعر الصرف = كم وحدة من العملة لكل دولار. علّم «يدوي» على أي سعر تريد تثبيته (مثل الليرة السورية بسعر السوق).</div>
   <button class="btn alt" style="margin:0 0 6px" id="upd">تحديث الأسعار الآن</button><div class="sub">${esc(pstat)}${S.upd?' آخر تحديث: '+esc(S.upd):''}</div>
   <div class="row"><div><label>أونصة الذهب (دولار) <input type="checkbox" data-man="gold" ${S.man.gold?'checked':''} style="width:auto"> يدوي</label><input id="gold" type="number" step="any" value="${+S.gold||''}"></div><div><label>أونصة الفضة (دولار) <input type="checkbox" data-man="silver" ${S.man.silver?'checked':''} style="width:auto"> يدوي</label><input id="silver" type="number" step="any" value="${+S.silver||''}"></div></div>
   ${Object.keys(S.rates).filter(c=>c!=='USD').map(c=>`<label>${esc(c)} لكل 1 دولار <input type="checkbox" data-man="${esc(c)}" ${S.man[c]?'checked':''} style="width:auto"> يدوي</label><input data-rate="${esc(c)}" type="number" step="any" value="${+S.rates[c]||''}">`).join('')}
@@ -323,6 +352,10 @@ function render(){
   toast='';
 }
 const v=id=>($('#'+id)||{}).value;
+document.addEventListener('input',e=>{
+  const t=e.target;if(!(t.dataset&&t.dataset.ck))return;
+  const th=t.dataset.th2;UI.colors=UI.colors||{};UI.colors[th]=UI.colors[th]||{};UI.colors[th][t.dataset.ck]=t.value;
+  saveUI();applyUI();const h=document.getElementById('hx-'+t.dataset.ck);if(h)h.textContent=t.value});
 document.addEventListener('change',e=>{
   if(e.target.id==='metal'){const k=$('#karat');k.innerHTML=opt(e.target.value==='ذهب'?KARATS:SILV,e.target.value==='ذهب'?21:999)}
   if(e.target.id==='imp')doImport(e.target.files[0]);
@@ -393,6 +426,8 @@ document.addEventListener('click',async e=>{
       if(!remHas(j)){bad('الجدول فارغ؛ لم يُستبدل شيء');return}
       applyRemote(j)}catch(e){bad('تعذّر الاتصال بـ Google')}
     return}
+  if(d.ced){ced=d.ced;render();return}
+  if(b.id==='resetColors'){const th=ced||(isDark()?'dark':'light');if(UI.colors)delete UI.colors[th];saveUI();applyUI();render();return}
   if(d.th){UI.theme=d.th;saveUI();applyUI();render();return}
   if(d.ep){ep=d.ep;render();return}
   if(d.nav!==undefined){ea=+d.nav===0?'':shiftA(+d.nav);render();return}
